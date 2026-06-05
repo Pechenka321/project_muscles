@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Группы мышц | Fitness Guide{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Группы мышц</h1>
+    <p>Выберите группу мышц, чтобы посмотреть упражнения.</p>
+</section>
+
+<section class="card-grid">
+    {% for group in groups %}
+    <article class="card">
+        <img src="{{ url_for('static', filename=group['image']) }}" alt="{{ group['name'] }}" class="card-image">
+        <div class="card-body">
+            <h2>{{ group['name'] }}</h2>
+            <p>{{ group['description'] }}</p>
+            <a href="{{ url_for('exercises_by_group', group_id=group['id']) }}" class="card-link">Открыть</a>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Fitness Guide{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="{{ url_for('index') }}" class="logo">Fitness Guide</a>
+            <nav class="main-nav">
+                <a href="{{ url_for('index') }}">Главная</a>
+                <a href="{{ url_for('muscle_groups') }}">Группы мышц</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Учебный проект на Flask по теме фитнеса и спортивных упражнений.</p>
+        </div>
+    </footer>
+</body>
+</html>

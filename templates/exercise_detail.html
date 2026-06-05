@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ exercise['name'] }} | Fitness Guide{% endblock %}
+
+{% block content %}
+<article class="detail-card">
+    <div class="detail-image-block">
+        <img src="{{ url_for('static', filename=exercise['image']) }}" alt="{{ exercise['name'] }}" class="detail-image">
+    </div>
+
+    <div class="detail-content">
+        <p class="detail-group">Группа мышц: {{ exercise['group_name'] }}</p>
+        <h1>{{ exercise['name'] }}</h1>
+        <p class="detail-description">{{ exercise['short_description'] }}</p>
+
+        <div class="info-box">
+            <h2>Техника выполнения</h2>
+            <p>{{ exercise['technique'] }}</p>
+        </div>
+
+        <div class="info-box">
+            <h2>Уровень сложности</h2>
+            <p>{{ exercise['difficulty'] }}</p>
+        </div>
+
+        <div class="info-box">
+            <h2>Частые ошибки</h2>
+            <p>{{ exercise['mistakes'] }}</p>
+        </div>
+
+        <div class="info-box">
+            <h2>Советы по выполнению</h2>
+            <p>{{ exercise['tips'] }}</p>
+        </div>
+
+        <a href="{{ url_for('exercises_by_group', group_id=exercise['muscle_group_id']) }}" class="button secondary-button">Назад к упражнениям</a>
+    </div>
+</article>
+{% endblock %}
